@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hwer - Online Store</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f3f3f3;
+        }
+
+        /* Topbar Styles */
+        .topbar {
+            background-color: #232f3e;
+            color: white;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff9900;
+        }
+
+        .search-container {
+            display: flex;
+            flex: 1;
+            max-width: 600px;
+            margin: 0 20px;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 8px;
+            border: none;
+            border-radius: 4px 0 0 4px;
+            font-size: 16px;
+        }
+
+        .search-button {
+            padding: 8px 16px;
+            background-color: #ff9900;
+            border: none;
+            border-radius: 0 4px 4px 0;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .search-button:hover {
+            background-color: #e68a00;
+        }
+
+        /* Items Container */
+        .items-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 20px;
+            gap: 20px;
+        }
+
+        /* Item Div Styles */
+        .item {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            padding: 20px;
+            text-align: center;
+            width: 200px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+            background-color: #fff3e0; /* Light orange to match theme */
+        }
+
+        .item img {
+            width: 100px;
+            height: 100px;
+            background-color: #ddd;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+        .item-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        /* Slider Styles */
+        .slider {
+            width: 100%;
+            height: 300px;
+            overflow: hidden;
+            position: relative;
+            margin-top: 20px;
+        }
+
+        .slider-container {
+            display: flex;
+            width: 300%; /* 3 images */
+            animation: scroll 10s linear infinite;
+        }
+
+        .slide {
+            width: 100vw; /* Full width */
+            height: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #f0f0f0;
+        }
+
+        .slide img {
+            width: 80%;
+            height: 80%;
+            object-fit: cover;
+            border-radius: 8px;
+            animation: zoom 5s ease-in-out infinite alternate;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            33.33% { transform: translateX(-100vw); }
+            66.66% { transform: translateX(-200vw); }
+            100% { transform: translateX(0); }
+        }
+
+        @keyframes zoom {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .items-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            .item {
+                width: 80%;
+            }
+            .slider {
+                height: 200px;
+            }
+            .slide {
+                height: 200px;
+            }
+            .slide img {
+                width: 90%;
+                height: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="topbar">
+        <div class="logo">Hwer</div>
+        <div class="search-container">
+            <input type="text" class="search-input" id="searchInput" placeholder="Search for products...">
+            <button class="search-button" onclick="searchItems()">Search</button>
+        </div>
+    </div>
+
+    <div class="items-container" id="itemsContainer">
+        <!-- Items will be dynamically added here -->
+    </div>
+
+    <div class="slider">
+        <div class="slider-container">
+            <div class="slide">
+                <img src="" alt="Slide 1">
+            </div>
+            <div class="slide">
+                <img src="" alt="Slide 2">
+            </div>
+            <div class="slide">
+                <img src="" alt="Slide 3">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const itemsArray = ["apple", "banana", "buiscuits", "juice", "choclates", "diwali special", "sweets", "household items"];
+        const itemsContainer = document.getElementById('itemsContainer');
+
+        // Function to render items
+        function renderItems(items) {
+            itemsContainer.innerHTML = '';
+            items.forEach(item => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'item';
+                itemDiv.onclick = () => window.location.href = 'abc.html';
+                itemDiv.innerHTML = `
+                    <img src="" alt="${item}">
+                    <div class="item-name">${item}</div>
+                `;
+                itemsContainer.appendChild(itemDiv);
+            });
+        }
+
+        // Initial render
+        renderItems(itemsArray);
+
+        // Search function
+        function searchItems() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const filteredItems = itemsArray.filter(item => item.toLowerCase().includes(query));
+            renderItems(filteredItems);
+        }
+
+        // Allow search on Enter key
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchItems();
+            }
+        });
+    </script>
+</body>
+</html>
